@@ -35,8 +35,8 @@ pandas>=2.1.0
 boto3>=1.26.0
 clickhouse-connect>=0.7.15
 
-- **Data Extraction:** Selenium  
-- **Data Processing:** Apache Spark  
+- **Data Extraction:** Selenium,API
+- **Data Processing:** Pandas  
 - **Data Lake:** MinIO  
 - **Data Warehouse:** ClickHouse  
 - **Pipeline Orchestration:** Apache Airflow  

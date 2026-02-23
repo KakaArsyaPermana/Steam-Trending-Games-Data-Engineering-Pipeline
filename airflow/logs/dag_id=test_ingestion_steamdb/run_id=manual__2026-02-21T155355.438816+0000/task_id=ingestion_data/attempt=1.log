@@ -1,0 +1,16 @@
+{"timestamp":"2026-02-21T15:53:57.672749Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2026-02-21T15:53:57.673702Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/test_ingestion_steamdb.py","logger":"airflow.models.dagbag.BundleDagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2026-02-21T15:53:57.819648Z","level":"warning","event":"The `airflow.operators.python.PythonOperator` attribute is deprecated. Please use `'airflow.providers.standard.operators.python.PythonOperator'`.","category":"DeprecatedImportWarning","filename":"/opt/airflow/dags/test_ingestion_steamdb.py","lineno":2,"logger":"py.warnings"}
+{"timestamp":"2026-02-21T15:53:57.845018Z","level":"info","event":"Attempt {attempts}/3 - Checking Selenium service availability","logger":"Selenium","filename":"config_log.py","lineno":29}
+{"timestamp":"2026-02-21T15:53:57.851946Z","level":"info","event":"Selenium service is ready","logger":"Selenium","filename":"config_log.py","lineno":29}
+{"timestamp":"2026-02-21T15:53:57.852179Z","level":"info","event":"Memulai proses extract_steamdb","logger":"Selenium","filename":"config_log.py","lineno":29}
+{"timestamp":"2026-02-21T15:54:01.260738Z","level":"info","event":"Halaman berhasil dimuat","logger":"Selenium","filename":"config_log.py","lineno":29}
+{"timestamp":"2026-02-21T15:54:01.347258Z","level":"info","event":"dropdown berhasil diclick yaitu: 25","logger":"Selenium","filename":"config_log.py","lineno":29}
+{"timestamp":"2026-02-21T15:54:01.387530Z","level":"info","event":"Elemen tabel berhasil ditemukan","logger":"Selenium","filename":"config_log.py","lineno":29}
+{"timestamp":"2026-02-21T15:54:02.118546Z","level":"info","event":"Memulai validasi bucket pada MinIO","logger":"MinIO","filename":"config_log.py","lineno":68}
+{"timestamp":"2026-02-21T15:54:02.122740Z","level":"info","event":"Bucket 'extrcat-steamdb-raw' tersedia","logger":"MinIO","filename":"config_log.py","lineno":68}
+{"timestamp":"2026-02-21T15:54:02.122840Z","level":"info","event":"Memulai proses upload data steamdb games ke bucket MinIO","logger":"MinIO","filename":"config_log.py","lineno":68}
+{"timestamp":"2026-02-21T15:54:02.129301Z","level":"info","event":"Data SteamDB games berhasil dimasukkan ke MinIO","logger":"MinIO","filename":"config_log.py","lineno":68}
+{"timestamp":"2026-02-21T15:54:02.129378Z","level":"info","event":"Memulai proses upload data staeamdb appid ke bucket MinIO","logger":"MinIO","filename":"config_log.py","lineno":68}
+{"timestamp":"2026-02-21T15:54:02.134271Z","level":"info","event":"Data appid berhasil dimasukkan ke MinIO","logger":"MinIO","filename":"config_log.py","lineno":68}
+{"timestamp":"2026-02-21T15:54:02.134541Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator","filename":"python.py","lineno":230}
