@@ -1,13 +1,16 @@
 from src.utilitis.wait import wait_for_selenium
+
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select, WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from src.config.config_ingestion.config_extract_steamdb import SELENIUM
-from src.config.config_ingestion.config_log import log_selenium
-from src.Ingestion.load_datalake.load_steamdb_minio import load_steamdb_minio
 
+from src.config.config_extract_steamdb import SELENIUM
+from src.config.config_log import log_selenium
+
+
+from src.Ingestion.load_datalake.load_steamdb_minio import load_steamdb_minio
 
 def extrcat_steamdb():
 

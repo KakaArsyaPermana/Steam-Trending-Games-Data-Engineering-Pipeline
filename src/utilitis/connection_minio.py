@@ -1,4 +1,4 @@
-from src.config.config_ingestion.config_load import MINIO
+from src.config.config_load import MINIO_CONNECTION
 import boto3
 from botocore.exceptions import (
     NoCredentialsError,
@@ -12,9 +12,9 @@ def connection():
     try:
         s3 = boto3.client(
         "s3",
-        endpoint_url=MINIO["endpoint_url"],   # https yang ada di docker
-        aws_access_key_id=MINIO["user"],         # username
-        aws_secret_access_key=MINIO["password"]     # pasword
+        endpoint_url=MINIO_CONNECTION["endpoint_url"],   # https yang ada di docker
+        aws_access_key_id=MINIO_CONNECTION["user"],         # username
+        aws_secret_access_key=MINIO_CONNECTION["password"]     # pasword
     )
         return s3
     except NoCredentialsError:

@@ -1,8 +1,8 @@
-from src.config.config_ingestion.config_load import MINIO
+from src.config.config_load import MINIO_RAW
 from botocore.exceptions import  ClientError
 import json
 from src.utilitis.connection_minio import connection
-from src.config.config_ingestion.config_log import log_minio
+from src.config.config_log import log_minio
 
 def load_steamdb_minio(body_data_games:str,body_data_appid:str):
     s3 = connection() # connection
@@ -10,16 +10,16 @@ def load_steamdb_minio(body_data_games:str,body_data_appid:str):
         log_minio('info',"Memulai validasi bucket pada MinIO")
         check_bucket = s3.list_buckets() # check buecket
         bucket_names = [bucket['Name'] for bucket in check_bucket['Buckets']]
-        if MINIO['bucket_name'] in bucket_names: 
-                log_minio('info',f"Bucket '{MINIO['bucket_name']}' tersedia")
+        if MINIO_RAW['bucket_name'] in bucket_names: 
+                log_minio('info',f"Bucket '{MINIO_RAW['bucket_name']}' tersedia")
         else:
             log_minio('warning',"Bucket tidak tersedia")
             log_minio('info',"Membuat bucket baru pada MinIO")
-            s3.create_bucket(Bucket = MINIO['bucket_name'])
+            s3.create_bucket(Bucket = MINIO_RAW['bucket_name'])
             check_bucket = s3.list_buckets()
             bucket_names = [bucket['Name'] for bucket in check_bucket['Buckets']]
-            if MINIO['bucket_name'] in bucket_names: 
-                log_minio('info',f"Bucket '{MINIO['bucket_name']}' berhasil dibuat")
+            if MINIO_RAW['bucket_name'] in bucket_names: 
+                log_minio('info',f"Bucket '{MINIO_RAW['bucket_name']}' berhasil dibuat")
     except ClientError as e:
         log_minio('error',f'Error saat validasi bucket: {e}')
     
@@ -30,8 +30,8 @@ def load_steamdb_minio(body_data_games:str,body_data_appid:str):
         # memasukan data extract steam db games ke dalam minio(data lake)
         log_minio('info','Memulai proses upload data steamdb games ke bucket MinIO')
         s3.put_object(
-            Bucket = MINIO['bucket_name'],
-            Key = MINIO['file_name_games'],
+            Bucket = MINIO_RAW['bucket_name'],
+            Key = MINIO_RAW['file_name_games'],
             Body =  body_data_games_json
         )
         log_minio('info','Data SteamDB games berhasil dimasukkan ke MinIO')
@@ -45,8 +45,8 @@ def load_steamdb_minio(body_data_games:str,body_data_appid:str):
         # memasukan data extract steamdb appid ke dalam minio(data lake)
         log_minio('info','Memulai proses upload data staeamdb appid ke bucket MinIO')
         s3.put_object(
-            Bucket = MINIO['bucket_name'],
-            Key = MINIO['file_name_appid'],
+            Bucket = MINIO_RAW['bucket_name'],
+            Key = MINIO_RAW['file_name_appid'],
             Body =  body_data_appid_json
         )
         log_minio('info','Data appid berhasil dimasukkan ke MinIO')

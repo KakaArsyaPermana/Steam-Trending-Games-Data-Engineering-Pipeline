@@ -1,12 +1,12 @@
 import time
 import requests
-from src.config.config_ingestion.config_log import log_selenium
+from src.config.config_log import log_selenium
 
 def wait_for_selenium():
     attemps = 1
     while attemps < 4:
         try:
-            log_selenium('info','Attempt {attempts}/3 - Checking Selenium service availability')
+            log_selenium('info',f'Attempt {attemps}/3 - Checking Selenium service availability')
             response = requests.get('http://selenium:4444/ui')
             if response.status_code == 200:
                 log_selenium('info','Selenium service is ready')
