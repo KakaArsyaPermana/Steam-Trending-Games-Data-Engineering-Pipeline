@@ -7,6 +7,7 @@ from src.config.config_log import log_pandas
 from datetime import datetime
 import pandas as pd
 import json
+from src.Ingestion.load_datalake.load_steamspy_clean import load_steamspy_minio_clean
 
 
 def transform_data_steamspy():
@@ -29,6 +30,8 @@ def transform_data_steamspy():
             data_json = json.loads(data)
             df = data_transform(data=data_json)
             log_minio('info',f'transform data selesai')
+             # proses memasukan data clean ke minio 
+            load_steamspy_minio_clean(df)
             return df
         else:
             log_minio('critical','error')

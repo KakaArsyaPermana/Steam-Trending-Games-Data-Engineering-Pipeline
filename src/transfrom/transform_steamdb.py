@@ -5,6 +5,7 @@ from src.config.config_log import log_minio
 from src.config.config_log import log_pandas
 from datetime import datetime
 import pandas as pd
+from src.Ingestion.load_datalake.load_steamdb_clean import load_steamdb_minio_clean
 
 import json
 
@@ -29,8 +30,8 @@ def transform_data_steamdb():
             df = data_transform(data=data_json)
 
             log_minio('info',f'transform data selesai\n{df.head()}')
-            return df
-
+            # proses memasukan data clean ke minio 
+            load_steamdb_minio_clean(df)
         else:
             log_minio('critical','error')
             raise Exception("Data kosong dari MinIO")

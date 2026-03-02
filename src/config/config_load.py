@@ -12,7 +12,7 @@ MINIO_RAW = {
 }
 
 MINIO_CLEAN = {
-    "bucket_name": "steamdb-clean",
+    "bucket_name": "transform-data-clean",
     "file_name_dim_games": "dim_games",
-    "file_name_fact_players": "fact_steamspy"
+    "file_name_fact_players": "fact_player_activity"
 }
