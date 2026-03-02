@@ -1,5 +1,5 @@
 from src.config.config_extract_steamspy import REQUEST
-from src.Ingestion.load_datalake.load_steamspy_minio import load_steamspy_minio
+from src.Ingestion.load_datalake.load_steamspy_minio_raw import load_steamspy_minio
 from src.utilitis.connection_minio import connection
 from src.config.config_log import log_minio
 from src.config.config_log import  log_request

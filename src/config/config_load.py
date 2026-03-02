@@ -10,3 +10,9 @@ MINIO_RAW = {
     "file_name_appid": "steamdb-appid",
     "file_name_steamspy": "steamspy-dimensional"
 }
+
+MINIO_CLEAN = {
+    "bucket_name": "steamdb-clean",
+    "file_name_dim_games": "dim_games",
+    "file_name_fact_players": "fact_steamspy"
+}

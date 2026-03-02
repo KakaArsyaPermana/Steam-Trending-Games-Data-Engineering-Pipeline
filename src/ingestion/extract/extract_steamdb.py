@@ -10,7 +10,7 @@ from src.config.config_extract_steamdb import SELENIUM
 from src.config.config_log import log_selenium
 
 
-from src.Ingestion.load_datalake.load_steamdb_minio import load_steamdb_minio
+from src.Ingestion.load_datalake.load_steamdb_minio_raw import load_steamdb_minio
 
 def extrcat_steamdb():
 

@@ -1,5 +1,5 @@
 from src.config.config_load import MINIO_RAW
-from src.config.config_transfrom import PANDAS_TRANSFORM
+from src.config.config_transfrom import PANDAS_TRANSFORM_STEAMDB
 from src.utilitis.connection_minio import connection
 from src.config.config_log import log_minio
 from src.config.config_log import log_pandas
@@ -43,14 +43,14 @@ def data_transform(data):
     try:
         log_pandas("INFO", "memulai transform data steamdb")
 
-        # convert ke dataframe
+        # mengubah menjadi dataframe 
         df = pd.DataFrame(data)
         log_pandas("DEBUG", f"total data : {len(df)}")
 
-        # 1. Rename column
-        df = df.rename(columns=PANDAS_TRANSFORM['rename_columns'])
-        log_pandas('info',f'column berhasil di rename menjadi : {PANDAS_TRANSFORM['rename_columns']}')
-        # 2. Clean numeric (active_players)
+        # 1. mengganti nama column
+        df = df.rename(columns=PANDAS_TRANSFORM_STEAMDB['rename_columns'])
+        log_pandas('info',f'column berhasil di rename menjadi : {PANDAS_TRANSFORM_STEAMDB['rename_columns']}')
+        # 2. melakukan transformasi pada column ccu 
         if "concurrent_players" in df.columns:
             df["concurrent_players"] = (
                 df["concurrent_players"]
@@ -60,15 +60,15 @@ def data_transform(data):
             )
             log_pandas("INFO", "Cleaning numeric concurrent_players selesai")
 
-        # 3. Type conversion
-        df = df.astype(PANDAS_TRANSFORM['astype'])
+        # 3. transformasi nama column
+        df = df.astype(PANDAS_TRANSFORM_STEAMDB['astype'])
 
         # 4. Check duplicated
         duplicated_count = df.duplicated().sum()
 
         if duplicated_count > 0:
             log_pandas("WARNING", f"Duplicated rows ditemukan: {duplicated_count}")
-            df = df.drop_duplicates(subset={PANDAS_TRANSFORM["drop_duplicates"]})
+            df = df.drop_duplicates(subset={PANDAS_TRANSFORM_STEAMDB["drop_duplicates"]})
             log_pandas("INFO", "Duplicated rows berhasil dihapus")
         else:
             log_pandas("INFO", "Tidak ada duplicated data")
@@ -81,7 +81,7 @@ def data_transform(data):
         else:
             log_pandas("INFO", "Tidak ada null values")
 
-        # 6. Add snapshot datetime 
+        # 6. menambahkan column date time (asia/jakarta wib)  
         df["snapshot_at"] = pd.Timestamp.utcnow().tz_convert("Asia/Jakarta").floor("h").tz_localize(None)
 
         log_pandas("INFO", "Transform finished")
