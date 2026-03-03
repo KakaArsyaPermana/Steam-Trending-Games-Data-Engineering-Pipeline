@@ -1,4 +1,10 @@
-# Environment variables
+# Virtual environment
+venv/
 .env
-airflow/logs/
+
+# Python cache
+__pycache__/
 *.pyc
+
+# Airflow logs
+airflow/logs/
