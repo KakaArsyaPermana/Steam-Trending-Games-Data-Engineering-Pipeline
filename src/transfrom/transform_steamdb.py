@@ -82,8 +82,6 @@ def data_transform(data):
         else:
             log_pandas("INFO", "Tidak ada null values")
 
-        # 6. menambahkan column date time (asia/jakarta wib)  
-        df["snapshot_at"] = pd.Timestamp.utcnow().tz_convert("Asia/Jakarta").floor("h").tz_localize(None)
 
         log_pandas("INFO", "Transform finished")
 

@@ -9,6 +9,9 @@ from selenium.webdriver.support import expected_conditions as EC
 from src.config.config_extract_steamdb import SELENIUM
 from src.config.config_log import log_selenium
 
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
 
 from src.Ingestion.load_datalake.load_steamdb_minio_raw import load_steamdb_minio
 
@@ -66,17 +69,26 @@ def extrcat_steamdb():
     data_games = []
     data_app_id = []
 
+
     try:
+        extracted_at = (
+            datetime.now(ZoneInfo("Asia/Jakarta"))
+            .replace(minute=0, second=0, microsecond=0)
+            .strftime("%Y-%m-%d %H:%M:%S")
+        )
+
         for player, name, appid in zip(scrap_current_player, scrap_name_games, scrap_appid):
             data_games.append({
                 "player": player.text,
                 "name": name.text,
-                "app_id": appid.get_attribute("data-appid")
+                "app_id": appid.get_attribute("data-appid"),
+                "extracted_at": extracted_at
             })
 
             data_app_id.append({
                 "app_id": appid.get_attribute("data-appid")
             })
+
 
     except Exception as e:
         log_selenium('error',f"Kesalahan saat proses looping data: {e}")
