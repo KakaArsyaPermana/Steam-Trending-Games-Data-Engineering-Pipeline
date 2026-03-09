@@ -4,7 +4,7 @@ import json
 from src.utilitis.connection_minio import connection
 from src.config.config_log import log_minio
 
-def load_steamdb_minio_clean(data_frame):
+def load_steamdb_minio_clean(data_parquet):
     s3 = connection()
     try:  # validasi bucket
         log_minio('info', "Memulai validasi bucket pada MinIO")
@@ -34,12 +34,11 @@ def load_steamdb_minio_clean(data_frame):
     try:
         log_minio('info',f"Memulai proses upload {MINIO_CLEAN["file_name_fact_players"]} games clean ke bucket {MINIO_CLEAN["bucket_name"]}")
         # mengubah data frame menjadi 
-        data_steamdb_clean_json = data_frame.to_json(orient="records", lines=False,date_format="iso")
         log_minio('info',f"Memulai proses upload data staeamdb clean ke bucket {MINIO_CLEAN["bucket_name"]}")
         s3.put_object(
             Bucket = MINIO_CLEAN['bucket_name'],
             Key = MINIO_CLEAN["file_name_fact_players"],
-            Body =  data_steamdb_clean_json
+            Body =  data_parquet
         )
         log_minio('info',f'Data {MINIO_CLEAN["file_name_fact_players"]} berhasil dimasukkan ke MinIO')
     except Exception as e:

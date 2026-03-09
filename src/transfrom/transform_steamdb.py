@@ -27,11 +27,9 @@ def transform_data_steamdb():
 
             # proses transofrmasi
             data_json = json.loads(data)
-            df = data_transform(data=data_json)
-
-            log_minio('info',f'transform data selesai\n{df.head()}')
+            data_clean_parquet = data_transform(data=data_json)
             # proses memasukan data clean ke minio 
-            load_steamdb_minio_clean(df)
+            load_steamdb_minio_clean(data_parquet=data_clean_parquet)
         else:
             log_minio('critical','error')
             raise Exception("Data kosong dari MinIO")
@@ -61,8 +59,11 @@ def data_transform(data):
             )
             log_pandas("INFO", "Cleaning numeric concurrent_players selesai")
 
-        # 3. transformasi nama column
+        # 3. transformasi tipe data
         df = df.astype(PANDAS_TRANSFORM_STEAMDB['astype'])
+
+            # mengubah extract at menjadi df tipe data
+        df["extracted_at"] = pd.to_datetime(df["extracted_at"])
 
         # 4. Check duplicated
         duplicated_count = df.duplicated().sum()
@@ -82,11 +83,15 @@ def data_transform(data):
         else:
             log_pandas("INFO", "Tidak ada null values")
 
-
-        log_pandas("INFO", "Transform finished")
+        #.6 parquet 
+        df = df.to_parquet(index=False)
+        log_pandas("INFO", f"Data berhasil di transform ke Parquet")
+        log_minio('info',f'transform data selesai')
 
         return df
 
+
+        
     except Exception as e:
         log_pandas("EXCEPTION", f"Transform error: {str(e)}")
         raise

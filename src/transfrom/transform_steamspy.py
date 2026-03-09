@@ -31,7 +31,7 @@ def transform_data_steamspy():
             df = data_transform(data=data_json)
             log_minio('info',f'transform data selesai')
              # proses memasukan data clean ke minio 
-            load_steamspy_minio_clean(df)
+            load_steamspy_minio_clean(data_parquet_clean=df)
             return df
         else:
             log_minio('critical','error')
@@ -93,6 +93,10 @@ def data_transform(data):
         else:
             log_pandas("INFO", "Tidak ada null values")
 
+        # 7. ubah menjadi parquet 
+        df = df.to_parquet(index=False)
+        log_pandas("INFO", f"Data berhasil di transform ke Parquet")
+        log_minio('info',f'transform data selesai')
         return df
     
     except Exception as e:
