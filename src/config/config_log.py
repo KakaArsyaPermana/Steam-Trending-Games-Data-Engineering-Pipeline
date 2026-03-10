@@ -116,7 +116,7 @@ def log_pandas(levelname: str, message: str):
     elif levelname == "EXCEPTION":
         logger_pandas.exception(message)
 
-import logging
+
 
 def log_request(levelname: str, message: str):
     # logger khusus Request
@@ -156,3 +156,42 @@ def log_request(levelname: str, message: str):
         logger_request.warning(message)
     elif levelname == "EXCEPTION":
         logger_request.exception(message)
+
+def log_clickhouse(levelname: str, message: str):
+    # logger khusus ClickHouse
+    logger_clickhouse = logging.getLogger('ClickHouse')
+
+    # hanya buat handler jika belum ada
+    if not logger_clickhouse.hasHandlers():
+        console_handler_clickhouse = logging.StreamHandler()
+
+        # formatter
+        formatter_clickhouse = logging.Formatter(
+            "%(asctime)s - %(levelname)s - %(name)s - %(message)s",
+            datefmt="%A, %d %B %Y"
+        )
+
+        # pasang formatter ke handler
+        console_handler_clickhouse.setFormatter(formatter_clickhouse)
+
+        # pasang handler ke logger
+        logger_clickhouse.addHandler(console_handler_clickhouse)
+
+        # set level log
+        logger_clickhouse.setLevel(logging.DEBUG)
+
+    # mapping level log
+    levelname = levelname.upper()
+
+    if levelname == "INFO":
+        logger_clickhouse.info(message)
+    elif levelname == "DEBUG":
+        logger_clickhouse.debug(message)
+    elif levelname == "ERROR":
+        logger_clickhouse.error(message)
+    elif levelname == "CRITICAL":
+        logger_clickhouse.critical(message)
+    elif levelname == "WARNING":
+        logger_clickhouse.warning(message)
+    elif levelname == "EXCEPTION":
+        logger_clickhouse.exception(message)
