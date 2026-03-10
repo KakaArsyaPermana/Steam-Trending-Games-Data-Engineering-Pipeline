@@ -25,7 +25,7 @@ PANDAS_TRANSFORM_STEAMSPY = {
     },
 
     "astype": {
-        "app_id": "int64",
+        "app_id": "string",
         "game_name": "string",
         "developer_name": "string",
         "publisher_name": "string",
