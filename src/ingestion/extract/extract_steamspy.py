@@ -94,16 +94,17 @@ def extract_data(appid_data):
 
             attempts_data = 0  # reset setiap appid
 
-            while attempts_data <= max_attemps:
+            while attempts_data < max_attemps:
                 try:
                     response = requests.get(
                         f"{REQUEST['base_url']}{appid}",
                         timeout=time_out
                     )
                     response.raise_for_status()
-        
+                    status_code = response.status_code
+
                     if "application/json" in response.headers.get("Content-Type", ""):
-                                log_request('info','Perimtaan berhasil')
+                                log_request('info',f'Perimtaan berhasil , code {status_code}')
                                 data_appid = response.json()
 
                                 # jika data kosong  dianggap missing
@@ -118,24 +119,25 @@ def extract_data(appid_data):
                                     break
 
                     else:
+                        log_request("info","file bukan extensi json")
                         log_request('info', f"Permintaan gagal untuk appid = {appid}")
-                        time.sleep(time_out)
-                        attempts_data += 1
-                        log_request('info', f'percobaan ke {attempts_data} akan dimulai')
-                        if attempts_data >= max_attemps:  # cek gagal total
-                            log_request("info",f"Retry {attempts_data}/{max_attemps} untuk appid {appid}")
-                            log_request('error', f"Gagal mengambil data appid {appid} setelah retry")
-                            app_id_data_missing.append(appid)
-                            break
-                        continue
+                        break
+                        
     
                 except requests.exceptions.RequestException as e:
                     attempts_data += 1
-                    raise Exception ('error')
+                    log_request('warning', f"Percobaan ke-{attempts_data} gagal untuk appid {appid}: {e}")
+                    if attempts_data >= max_attemps:
+                        log_request('error', f"Gagal ambil data appid {appid} setelah {attempts_data} percobaan")
+                        app_id_data_missing.append(appid)
+                        break
+                    time.sleep(time_out)
+                    continue
+
+                    
 
 
         log_request('info',f"Extract selesai. Found={len(app_id_data_found)}, Missing={len(app_id_data_missing)}")
         load_steamspy_minio(steamspy_data_found)
     except Exception as e:
-        log_request('critical', f"Pipeline extract SteamSpy gagal: {e}")
-        raise 
+        raise ValueError("Pipeline gagal karena error pada SteamSpy") from e

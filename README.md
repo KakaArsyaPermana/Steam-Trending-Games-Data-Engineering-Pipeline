@@ -11,7 +11,7 @@ Selain itu, sistem memastikan seluruh proses-mulai dari ekstraksi, transformasi,
 # WORKFLOW
 
 ## Extraction Workflow (Data Ingestion)
-
+![alt text](docs/images/image.png)
 Tahap awal dari pipeline ini adalah proses **Ingestion**, di mana data mentah ditarik dari dua sumber eksternal secara paralel untuk kemudian disimpan ke dalam **Raw Layer (Data Lake)**.
 
 **1\. SteamDB Extraction (Web Automation)**
@@ -35,7 +35,7 @@ Tahap awal dari pipeline ini adalah proses **Ingestion**, di mana data mentah di
 - **Target:** **Data Lake (Raw Layer)**. Data disimpan dalam format aslinya tanpa modifikasi besar untuk menjaga integritas data sumber sebelum masuk ke tahap _Transformation_.
 
 ## Transformation Workflow (Data Processing)
-
+![alt text](docs/images/image-1.png)
 Setelah data terkumpul di Raw Layer, sistem menjalankan proses transformasi paralel untuk mengubah data mentah menjadi informasi yang terstruktur dan siap guna di **Clean Layer (Data Lake)**.
 
 **1\. SteamDB Transformation (Fact Table Processing)**
@@ -72,7 +72,7 @@ Hasil akhir dari kedua proses transformasi ini adalah dua tabel utama yang disim
 **Tahap Load adalah proses final dalam pipeline di mana data yang telah divalidasi dan dibersihkan di _Clean Layer_ dipindahkan ke ClickHouse Data Warehouse. Proses ini dirancang untuk menjamin integritas data melalui mekanisme otomatisasi infrastruktur dan logika pencegahan duplikasi.**
 
 **1\. SteamDB Load (Fact Table: fact_player_activity)**
-
+![alt text](docs/images/image-2.png)
 **Proses ini menangani data transaksi/pemain aktif yang bersifat _time-series_ (berubah setiap jam).**
 
 - **Data Retrieval (From MinIO Clean Layer):**
@@ -90,7 +90,7 @@ Hasil akhir dari kedua proses transformasi ini adalah dua tabel utama yang disim
   - **Audit Logging: Pencatatan jumlah data yang masuk dan penanganan kegagalan untuk kebutuhan _debugging_ di Airflow.**
 
 **2\. SteamSpy Load (Dimension Table: dim_games)**
-
+![alt text](docs/images/image-3.png)
 **Proses ini menangani data master game yang bersifat pelengkap dan statis.**
 
 - **Data Retrieval (From MinIO Clean Layer):**
